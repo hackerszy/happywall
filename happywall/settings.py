@@ -121,13 +121,13 @@ LOGOUT_REDIRECT_URL = 'home'
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 # 部署时收集静态文件的目录
 import os
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # 用户上传文件（如留言图片）的存放位置
-MEDIA_URL = 'media/'
+MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 
