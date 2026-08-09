@@ -1,0 +1,19 @@
+{% extends 'board/base.html' %}
+{% block title %}发布快乐 - 快乐墙{% endblock %}
+{% block content %}
+<div class="card" style="max-width:600px;margin:0 auto;">
+    <h2 style="margin-bottom:16px;">分享一件让你开心的事 😊</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for field in form %}
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                <div style="color:#dc3545;font-size:13px;margin-bottom:8px;">{{ field.errors|join:'; ' }}</div>
+            {% endif %}
+        {% endfor %}
+        <button type="submit" class="btn">发布</button>
+        <a href="{% url 'home' %}" class="btn btn-secondary" style="margin-left:8px;">取消</a>
+    </form>
+</div>
+{% endblock %}

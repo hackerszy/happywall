@@ -1,0 +1,30 @@
+{% extends 'board/base.html' %}
+{% block title %}快乐墙 - 分享让你开心的事{% endblock %}
+{% block content %}
+<h2 style="margin-bottom:16px;color:#d2691e;">最近分享的快乐 😊</h2>
+{% if msg_list %}
+    {% for m in msg_list %}
+    <div class="card">
+        <h3 style="margin-bottom:6px;">
+            <a href="{% url 'message_detail' m.pk %}" style="color:#333;text-decoration:none;">{{ m.title }}</a>
+        </h3>
+        <p style="color:#999;font-size:13px;margin-bottom:8px;">
+            {{ m.author.username }} · {{ m.created_at|date:'Y-m-d H:i' }} · ❤️ {{ m.likes_count }}
+        </p>
+        <p>{{ m.content|truncatechars:120 }}</p>
+        {% if m.image %}
+            <img src="{{ m.image.url }}" style="max-width:220px;margin-top:10px;border-radius:8px;">
+        {% endif %}
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="empty">
+        还没有人分享快乐 😢<br>
+        {% if user.is_authenticated %}
+            <a href="{% url 'post_message' %}" class="btn" style="margin-top:12px;">来发第一条吧</a>
+        {% else %}
+            <a href="{% url 'register' %}" class="btn" style="margin-top:12px;">注册后开始分享</a>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}
